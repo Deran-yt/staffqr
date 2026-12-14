@@ -1,0 +1,6 @@
+{
+  "name": "Loopin Staff Portal",
+  "description": "Sri Sairam College of Engineering - Institutional faculty requisition and approval workflow portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

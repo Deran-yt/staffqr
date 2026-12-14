@@ -1,0 +1,86 @@
+export const TEMPLATE_CATALOG = [
+  {
+    id: 'tpl-od-conference',
+    group: 'Leave & OD',
+    name: 'On-Duty (OD) Leave & Conference',
+    category: 'OD',
+    route: ['HoD', 'Dean Academics', 'Principal'],
+    estimatedTime: '~24h',
+    requiredAttachments: ['Event invitation / acceptance letter', 'Class arrangement slip'],
+    subjectPlaceholder: 'e.g., Request for On-Duty permission to attend National AI Symposium at IIT Madras',
+    supportingDetailsPlaceholder:
+      'Describe the event purpose, venue, your role (presenter, participant, examiner, guest speaker), and class arrangement details to include in the letter...',
+  },
+  {
+    id: 'tpl-casual-medical',
+    group: 'Leave & OD',
+    name: 'Casual / Medical Leave',
+    category: 'Casual Leave',
+    route: ['HoD', 'Dean Academics'],
+    estimatedTime: '~4h',
+    requiredAttachments: ['Class proxy slip', 'Medical certificate (if medical)'],
+    subjectPlaceholder: 'e.g., Request for 2 days Casual Leave for personal family commitment',
+    supportingDetailsPlaceholder:
+      'State the reason for leave and any class handover or departmental notes to include in the letter...',
+  },
+  {
+    id: 'tpl-sabbatical',
+    group: 'Leave & OD',
+    name: 'Semester Sabbatical & Deputation',
+    category: 'Sabbatical',
+    route: ['HoD', 'Dean Academics', 'Principal', 'CEO'],
+    estimatedTime: '~5-7d',
+    requiredAttachments: ['Host invitation letter', 'Department handover sheet'],
+    subjectPlaceholder: 'e.g., Request for Sabbatical Deputation for Research Collaboration at IISc Bengaluru',
+    supportingDetailsPlaceholder:
+      'Explain the host institution, sabbatical objectives, expected outcomes, and departmental handover details to include in the letter...',
+  },
+  {
+    id: 'tpl-funded-project',
+    group: 'Research & Grants',
+    name: 'Funded Project Consumables Indent',
+    category: 'Funded Project',
+    route: ['HoD', 'Dean R&D', 'Finance', 'Principal'],
+    estimatedTime: '~3d',
+    requiredAttachments: ['3 Vendor quotations', 'Project sanction letter'],
+    subjectPlaceholder: 'e.g., Procurement indent for GPU workstation components under DST-SERB Project',
+    supportingDetailsPlaceholder:
+      'Specify the project grant reference, required items, estimated cost, and justification to include in the letter...',
+  },
+  {
+    id: 'tpl-patent-ipr',
+    group: 'Research & Grants',
+    name: 'Patent Filing & IPR Clearance',
+    category: 'Patent Filing',
+    route: ['IPR Cell', 'Dean R&D', 'Principal'],
+    estimatedTime: '~4d',
+    requiredAttachments: ['Invention disclosure form', 'Prior art search report'],
+    subjectPlaceholder: 'e.g., Request for IPR clearance to file Indian Patent on Edge Fault Detection System',
+    supportingDetailsPlaceholder:
+      'Summarize the invention title, novelty, co-inventors, and filing support requested to include in the letter...',
+  },
+  {
+    id: 'tpl-pub-incentive',
+    group: 'Research & Grants',
+    name: 'Publication Incentive Claim',
+    category: 'Publication Incentive',
+    route: ['Research Committee', 'Principal'],
+    estimatedTime: '~48h',
+    requiredAttachments: ['Published paper PDF', 'Scopus / SCI indexing proof'],
+    subjectPlaceholder: 'e.g., Claim for Publication Incentive for Q1 SCI Journal Paper in IEEE Transactions',
+    supportingDetailsPlaceholder:
+      'Provide the paper title, journal/conference name, indexing details, DOI, and eligible claim amount to include in the letter...',
+  },
+  {
+    id: 'tpl-college-event',
+    group: 'Campus & Events',
+    name: 'Auditorium & Facility Booking',
+    category: 'College Events',
+    route: ['HoD', 'Estate Officer', 'Principal'],
+    estimatedTime: '~24h',
+    requiredAttachments: ['Event schedule brochure', 'AV requirement sheet'],
+    subjectPlaceholder: 'e.g., Request to book Main Auditorium for CSE Technical Symposium 2026',
+    supportingDetailsPlaceholder:
+      'Outline the requested venue, timings, event agenda, expected participants, and AV requirements to include in the letter...',
+  },
+];

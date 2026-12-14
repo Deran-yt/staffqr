@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loopin Staff Portal — Sri Sairam College of Engineering</title>
+    <meta name="description" content="Sri Sairam College of Engineering - Institutional faculty requisition and approval workflow portal." />
+    <meta property="og:title" content="Loopin Staff Portal — Sri Sairam College of Engineering" />
+    <meta property="og:description" content="Sri Sairam College of Engineering - Institutional faculty requisition and approval workflow portal." />
+
+    <!-- Google Fonts: Plus Jakarta Sans & IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS 4 & Global Styling -->
+    <link rel="stylesheet" href="/src/index.css" />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
+    <!-- jsPDF for Institutional PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Chrome Extension Fetch Interceptor Guard -->
+    <script>
+      (function () {
+        try {
+          var realFetch = window.fetch;
+          Object.defineProperty(window, 'fetch', {
+            get: function () {
+              return realFetch;
+            },
+            set: function (fn) {
+              realFetch = fn;
+            },
+            configurable: true,
+            enumerable: true,
+          });
+        } catch (e) {
+          // ignore
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F4F7FB] text-[#334155] font-sans antialiased selection:bg-[#2563EB]/15 selection:text-[#13233A] min-h-screen text-[15px]">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="hidden fixed inset-0 bg-[#0F172A]/40 backdrop-blur-[2px] z-40 transition-opacity cursor-pointer md:hidden"></div>
+
+    <!-- Permanently Visible Deep Navy Left Sidebar (Loopin Design Language) -->
+    <aside
+      id="sidebar-drawer"
+      class="fixed inset-y-0 left-0 w-64 bg-[#13233A] text-white z-40 md:z-30 flex flex-col justify-between transition-transform duration-200 ease-in-out -translate-x-full md:translate-x-0 no-print"
+      aria-label="Sidebar Navigation"
+    >
+      <div class="p-5 flex-1 overflow-y-auto">
+        <!-- Brand Lockup: Infinity Icon + Loopin -->
+        <div class="flex items-center justify-between pb-6 mb-4">
+          <button
+            type="button"
+            data-action="nav-screen"
+            data-screen="dashboard"
+            class="flex items-center gap-2.5 text-left focus:outline-none cursor-pointer group"
+          >
+            <i data-lucide="infinity" class="w-6 h-6 text-white shrink-0"></i>
+            <span class="text-xl font-extrabold text-white tracking-tight leading-none">
+              Loopin
+            </span>
+          </button>
+
+          <button
+            type="button"
+            data-action="close-sidebar"
+            class="md:hidden p-1.5 rounded-lg text-[#94A3B8] hover:text-white hover:bg-white/10 transition-colors focus:outline-none"
+            aria-label="Close menu"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Primary Navigation (Same Faculty Features, Adapted Loopin Style) -->
+        <nav class="space-y-1.5" id="sidebar-nav-links">
+          <button
+            type="button"
+            data-action="nav-screen"
+            data-screen="dashboard"
+            class="nav-link w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-[#B8C7DC] hover:text-white hover:bg-white/5 transition-colors focus:outline-none text-left cursor-pointer"
+          >
+            <span class="flex items-center gap-3.5 whitespace-nowrap">
+              <i data-lucide="home" class="w-[18px] h-[18px] shrink-0"></i>
+              <span>Dashboard</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            data-action="nav-screen"
+            data-screen="templates"
+            class="nav-link w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-[#B8C7DC] hover:text-white hover:bg-white/5 transition-colors focus:outline-none text-left cursor-pointer"
+          >
+            <span class="flex items-center gap-3.5 whitespace-nowrap">
+              <i data-lucide="file-pen-line" class="w-[18px] h-[18px] shrink-0"></i>
+              <span>Templates</span>
+            </span>
+            <span class="text-xs font-mono font-semibold tabular-nums text-[#8DA2BE]">7</span>
+          </button>
+
+          <button
+            type="button"
+            data-action="nav-screen"
+            data-screen="active"
+            class="nav-link w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-[#B8C7DC] hover:text-white hover:bg-white/5 transition-colors focus:outline-none text-left cursor-pointer"
+          >
+            <span class="flex items-center gap-3.5 whitespace-nowrap">
+              <i data-lucide="folder-clock" class="w-[18px] h-[18px] shrink-0"></i>
+              <span>Active Requests</span>
+            </span>
+            <span class="flex items-center gap-2">
+              <span id="sb-active-pulse" class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#60A5FA] opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#3B82F6]"></span>
+              </span>
+              <span id="sb-active-count" class="text-xs font-mono font-bold tabular-nums text-white">2</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            data-action="nav-screen"
+            data-screen="notifications"
+            class="nav-link w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-[#B8C7DC] hover:text-white hover:bg-white/5 transition-colors focus:outline-none text-left cursor-pointer"
+          >
+            <span class="flex items-center gap-3.5 whitespace-nowrap">
+              <i data-lucide="bell" class="w-[18px] h-[18px] shrink-0"></i>
+              <span>Notifications</span>
+            </span>
+            <span class="unread-badge hidden px-2 py-0.5 rounded-full bg-[#2563EB] text-white text-[11px] font-mono font-bold tabular-nums">0</span>
+          </button>
+
+          <button
+            type="button"
+            data-action="nav-screen"
+            data-screen="settings"
+            class="nav-link w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-[#B8C7DC] hover:text-white hover:bg-white/5 transition-colors focus:outline-none text-left cursor-pointer"
+          >
+            <span class="flex items-center gap-3.5 whitespace-nowrap">
+              <i data-lucide="settings" class="w-[18px] h-[18px] shrink-0"></i>
+              <span>Settings</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Subtle Faculty Footer inside Dark Sidebar -->
+      <div class="p-4 border-t border-white/10">
+        <button
+          type="button"
+          data-action="nav-screen"
+          data-screen="settings"
+          class="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/5 transition-colors text-left focus:outline-none cursor-pointer"
+        >
+          <div class="w-9 h-9 rounded-full bg-[#2B3D56] text-white flex items-center justify-center text-xs font-bold shrink-0 border border-white/15">
+            KA
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-semibold text-white truncate">Dr. K. Arulmozhi</p>
+            <p class="text-xs text-[#8DA2BE] truncate">Faculty · CSE Dept.</p>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Layout Area -->
+    <div class="md:pl-64 flex flex-col min-h-screen">
+      <!-- Crisp White Top Header Bar (Matching Loopin Reference) -->
+      <header class="sticky top-0 z-20 bg-white border-b border-[#E6EDF5] no-print">
+        <div class="px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              data-action="open-sidebar"
+              class="md:hidden p-2 -ml-2 rounded-lg text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors focus:outline-none"
+              aria-label="Open navigation menu"
+            >
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <div class="min-w-0">
+              <div class="font-bold text-[15px] sm:text-base text-[#0F172A] tracking-tight leading-tight truncate">
+                Sri Sairam College of Engineering
+              </div>
+              <div class="text-xs text-[#64748B] font-medium leading-tight mt-0.5 truncate">
+                Faculty Portal · <span id="header-screen-title" class="text-[#2563EB] font-semibold">Dashboard</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+            <!-- Notification Bell with Dark Navy Counter -->
+            <button
+              type="button"
+              data-action="go-notifications"
+              class="relative p-2 rounded-xl text-[#334155] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors focus:outline-none cursor-pointer"
+              title="Notifications"
+              aria-label="Notifications"
+            >
+              <i data-lucide="bell" class="w-5 h-5"></i>
+              <span class="unread-badge hidden absolute top-0.5 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#13233A] text-white text-[10px] font-bold flex items-center justify-center border-2 border-white">
+                0
+              </span>
+            </button>
+
+            <!-- Faculty Avatar + Name Lockup -->
+            <button
+              type="button"
+              data-action="nav-screen"
+              data-screen="settings"
+              class="hidden sm:flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-full hover:bg-[#F4F7FB] transition-colors focus:outline-none cursor-pointer"
+              title="Faculty Profile"
+            >
+              <div class="w-9 h-9 rounded-full bg-[#13233A] text-white flex items-center justify-center text-xs font-bold shrink-0">
+                KA
+              </div>
+              <span class="text-sm font-bold text-[#0F172A] whitespace-nowrap">Dr. K. Arulmozhi</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Screen Container -->
+      <main class="flex-1 px-5 sm:px-8 py-7 w-full">
+        <div id="view-container" class="max-w-6xl mx-auto"></div>
+      </main>
+    </div>
+
+    <!-- Drawer, Modal, Verification Overlay, and Toast Containers -->
+    <div id="preview-drawer-container"></div>
+    <div id="wizard-modal-container"></div>
+    <div id="verification-overlay-container"></div>
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Application Entry -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

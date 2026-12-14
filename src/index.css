@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --color-sidebar: #13233A;
+  --color-sidebar-active: #2B3D56;
+  --color-primary: #13233A;
+  --color-primary-hover: #1E3554;
+  --color-accent: #2563EB;
+  --color-canvas: #F4F7FB;
+  --color-surface: #FFFFFF;
+  --color-ink: #0F172A;
+  --color-muted: #64748B;
+  --color-border-subtle: #E6EDF5;
+}
+
+:root {
+  --sidebar: #13233A;
+  --primary: #13233A;
+  --accent: #2563EB;
+  --canvas: #F4F7FB;
+  --surface: #FFFFFF;
+  --ink: #0F172A;
+  --muted: #64748B;
+  --border: #E6EDF5;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #334155;
+  background-color: #F4F7FB;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
+}
+
+/* Soft floating card elevation matching Loopin system */
+.loopin-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E6EDF5;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+/* Keep QR modules razor-sharp for fast camera recognition on all screens */
+.qr-crisp {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Print styling for auto-generated formal institutional letters */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-sheet {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 24px !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
